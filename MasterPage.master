@@ -1,0 +1,220 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head id="Head1" runat="server">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title><%: Page.Title %> | Rojgar Skill - Next Gen Job & Skill Hub</title>
+    <meta name="description" content="Rojgar Skill connects Gen-Z talent with future-ready companies. Find jobs, explore Skill Lab, and build your career with skill-based hiring." />
+    <meta name="keywords" content="Rojgar Skill, Job Search India, Gen-Z Jobs, Skill Lab, Job Board, Hiring Platform, Career Growth" />
+    <meta name="author" content="Parikshit Mathur" />
+    <link rel="canonical" href="http://yourdomain.com<%: Request.RawUrl %>" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rojgar Skill - Next Gen Job Search" />
+    <meta property="og:description" content="No boring resumes, just skills. Join Rojgar Skill to find your dream job today." />
+    <meta property="og:image" content="http://yourdomain.com/imgs/og-image.jpg" />
+    <meta property="og:url" content="http://yourdomain.com<%: Request.RawUrl %>" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rojgar Skill | Skill-Based Job Portal" />
+    <meta name="twitter:description" content="Connecting top talent with top companies. Explore Rojgar Skill." />
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link id="Link1" rel="icon" type="image/png" href="imgs/fav.png" runat="server" />
+    
+    <style>
+        :root { 
+            --bg-dark: #0a0a15; 
+            --brand-gradient: linear-gradient(135deg, #8B5CF6 0%, #C084FC 100%); 
+            --neon-purple: #A855F7; 
+            --neon-blue: #60A5FA; 
+            --text-muted: #94A3B8; 
+            --glass-border: rgba(255, 255, 255, 0.05); 
+            --blur-strength: blur(20px); 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-dark); color: white; overflow-x: hidden; min-height: 100vh; background-image: radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08), transparent 40%); background-attachment: fixed; }
+        
+        /* Links & Nav Styling */
+        a { color: #ffffff !important; text-decoration: none; transition: 0.3s; }
+        a:hover { color: var(--neon-blue) !important; }
+        .glass-nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 15px 0; transition: 0.4s; border-bottom: 1px solid transparent; }
+        .glass-nav.sticky { background: rgba(10, 10, 21, 0.95); backdrop-filter: var(--blur-strength); border-bottom: 1px solid var(--glass-border); padding: 10px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { font-size: 1.8rem; font-weight: 700; z-index: 1001; }
+        .gradient-text { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .nav-menu { display: flex; list-style: none; align-items: center; gap: 30px; transition: 0.4s; }
+        .user-auth-box { display: flex; align-items: center; gap: 15px; }
+        .menu-toggle { display: none; font-size: 1.5rem; color: white; cursor: pointer; z-index: 1001; }
+        .btn-signup { background: var(--brand-gradient); padding: 8px 22px; border-radius: 50px; font-weight: 600; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); white-space: nowrap; }
+        .btn-logout { padding: 8px 20px; border: 1px solid #ef4444; background: rgba(239, 68, 68, 0.1); border-radius: 50px; color: #ef4444 !important; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .content-wrapper { padding-top: 100px; min-height: calc(100vh - 350px); width: 100%; }
+        .neon-footer { background: #05050f; padding: 70px 0 30px; border-top: 1px solid var(--glass-border); margin-top: 50px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 40px; }
+
+        @media (max-width: 850px) {
+            .menu-toggle { display: block; }
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 75%; height: 100vh; background: rgba(10, 10, 21, 0.98); backdrop-filter: blur(20px); flex-direction: column; justify-content: center; gap: 30px; transition: 0.5s; }
+            .nav-menu.active { right: 0; }
+            .user-auth-box { flex-direction: column; }
+        }
+        /* --- Ultra-Modern Neon Footer --- */
+.neon-footer { 
+    background: #05050f; 
+    padding: 80px 0 30px; 
+    border-top: 1px solid var(--glass-border); 
+    margin-top: 80px; 
+    position: relative;
+}
+
+.footer-content { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 25px; 
+    display: grid; 
+    /* Grid magic for perfect spacing */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 50px; 
+}
+
+.footer-section h3 { font-size: 1.8rem; margin-bottom: 20px; letter-spacing: -1px; }
+.footer-section h4 { 
+    color: var(--neon-blue); 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    font-size: 0.85rem; 
+    margin-bottom: 25px; 
+    font-weight: 700;
+}
+
+.footer-section p { color: var(--text-muted); line-height: 1.8; font-size: 0.95rem; }
+.footer-section ul { list-style: none; }
+.footer-section ul li { margin-bottom: 12px; }
+.footer-section ul li a { color: #94A3B8 !important; transition: 0.3s; }
+.footer-section ul li a:hover { color: var(--neon-purple) !important; padding-left: 8px; }
+
+/* Social Icons Glow */
+.social-aura { display: flex; gap: 15px; margin-top: 25px; }
+.social-icon { 
+    width: 40px; height: 40px; background: rgba(255,255,255,0.03); 
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--glass-border); transition: 0.4s; color: white !important;
+}
+.social-icon:hover { 
+    background: var(--brand-gradient); 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3); 
+}
+
+/* Newsletter Input */
+.neural-sub {
+    display: flex; background: rgba(0,0,0,0.3); 
+    border-radius: 50px; padding: 5px; 
+    border: 1px solid var(--glass-border); margin-top: 20px;
+}
+.neural-sub input { 
+    background: transparent; border: none; color: white; 
+    padding: 10px 20px; width: 100%; outline: none; 
+}
+.sub-btn { 
+    background: var(--brand-gradient); border: none; color: white; 
+    padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: 700; 
+}
+    </style>
+
+    <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav class="glass-nav" id="mainNav">
+            <div class="nav-container">
+                <a href="index.aspx" class="brand-logo" aria-label="Rojgar Skill Home">
+                    Rojgar<span class="gradient-text">Skill..</span>
+                </a>
+                <div class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
+                    <i class="fas fa-bars" id="menuIcon"></i>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.aspx">Home</a></li>
+                    <li><a href="SearchJobs.aspx">Find Jobs</a></li>
+                    <li><a href="SkillLab.aspx">Skill Lab</a></li>
+                    <li class="nav-item">
+                        <div class="user-auth-box">
+                            <asp:PlaceHolder ID="phGuest" runat="server">
+                                <a href="Login.aspx">Log In</a>
+                                <a href="Signup.aspx" class="btn-signup">Sign Up</a>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+                                <span style="color:var(--neon-blue); font-weight:600; white-space:nowrap; display:flex; align-items:center; gap:8px;">
+                                    <i class="far fa-user-circle"></i> Hi, <asp:Literal ID="litUserName" runat="server"></asp:Literal>
+                                </span>
+                                <asp:LinkButton ID="btnLogout" runat="server" CssClass="btn-logout" OnClick="btnLogout_Click">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </asp:LinkButton>
+                            </asp:PlaceHolder>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="content-wrapper">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+            <footer class="neon-footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>ROJGAR<span style="color:var(--neon-purple)">Skill</span></h3>
+                        <p>Connecting Gen-Z talent from Bhilwara to the world. No boring resumes, just skills.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.aspx">Home</a></li>
+                            <asp:PlaceHolder ID="phSeekerLinks" runat="server" Visible="false">
+                                <li><a href="profile.aspx">My Dashboard</a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phEmployerLinks" runat="server" Visible="false">
+                                <li><a href="Seller/dashboard.aspx">Hiring Dashboard</a></li>
+                                <li><a href="Seller/postskillItem.aspx">Post Skill Resource</a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phGuestLinks" runat="server">
+                                <li><a href="Login.aspx">Login</a></li>
+                                <li><a href="Signup.aspx">Register Now</a></li>
+                            </asp:PlaceHolder>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="Contact.aspx">Contact Us</a></li>
+                            <li><a href="About.aspx">About Project</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </footer>
+    </form>
+
+    <script>
+        window.addEventListener("scroll", function () {
+            var nav = document.getElementById("mainNav");
+            nav.classList.toggle("sticky", window.scrollY > 0);
+        });
+        function toggleMenu() {
+            const menu = document.getElementById("navMenu");
+            const icon = document.getElementById("menuIcon");
+            menu.classList.toggle("active");
+            if (menu.classList.contains("active")) {
+                icon.classList.replace("fa-bars", "fa-times");
+            } else {
+                icon.classList.replace("fa-times", "fa-bars");
+            }
+        }
+    </script>
+</body>
+</html>

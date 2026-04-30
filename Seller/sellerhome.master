@@ -1,0 +1,92 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="sellerhome.master.cs" Inherits="sellerhome" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Employer Zone - JoBDhundo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0a0a15; 
+            --sidebar-bg: #0f1020;
+            --brand-gradient: linear-gradient(135deg, #8B5CF6 0%, #C084FC 100%);
+            --neon-purple: #A855F7;
+            --text-main: #F1F5F9;
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; }
+        a { text-decoration: none; transition: 0.3s; color: white; }
+
+        .sidebar { width: 260px; height: 100vh; background: var(--sidebar-bg); border-right: 1px solid var(--glass-border); position: fixed; top: 0; left: 0; padding: 20px; z-index: 1000; display: flex; flex-direction: column; }
+        .logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 40px; color: white; display:flex; align-items:center; gap:10px; }
+        .logo span { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .nav-header { font-size: 0.75rem; text-transform: uppercase; color: #94A3B8; margin: 15px 0 10px 10px; letter-spacing: 1px; }
+        .nav-list { list-style: none; padding: 0; }
+        .nav-link { display: flex; align-items: center; gap: 15px; padding: 12px 15px; border-radius: 12px; color: #ccc; font-size: 0.95rem; font-weight: 500; }
+        .nav-link:hover { background: rgba(168, 85, 247, 0.1); color: var(--neon-purple); }
+
+        .main-content { margin-left: 260px; padding: 20px; min-height: 100vh; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background: rgba(20, 20, 35, 0.6); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 16px; margin-bottom: 30px; }
+        .user-profile { display: flex; align-items: center; gap: 15px; }
+        .user-img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--neon-purple); display:flex; align-items:center; justify-content:center; background:#222; font-size:1.2rem; }
+
+        .fade-in { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .btn-logout { background:none; border:none; color:#ef4444; cursor:pointer; font-size:0.95rem; display:flex; align-items:center; gap:15px; padding:12px 15px; width:100%; }
+        .btn-logout:hover { color:#f87171; }
+    </style>
+    <asp:ContentPlaceHolder id="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <aside class="sidebar">
+            <div class="logo"><i class="fas fa-briefcase" style="color:var(--neon-purple);"></i> JoB<span>Dhundo</span></div>
+
+            <div class="nav-header">Overview</div>
+            <ul class="nav-list">
+                <li><a href="dashboard.aspx" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            </ul>
+
+            <div class="nav-header">Recruitment</div>
+            <ul class="nav-list">
+                <li><a href="postjob.aspx" class="nav-link"><i class="fas fa-plus-circle"></i> Post New Job</a></li>
+                <li><a href="myjobs.aspx" class="nav-link"><i class="fas fa-list-ul"></i> Manage Jobs</a></li>
+                <li><a href="jobrequirement.aspx" class="nav-link"><i class="fas fa-users"></i> Job Requirement</a></li>
+                 <li><a href="postskillItem.aspx" class="nav-link"><i class="fas fa-users"></i> Add Coures</a></li>
+            </ul>
+
+            <div class="nav-header">Organization</div>
+            <ul class="nav-list">
+                <li><a href="profile.aspx" class="nav-link"><i class="fas fa-building"></i> Company Profile</a></li>
+                <li>
+                    <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn-logout" OnClick="lnkLogout_Click">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </asp:LinkButton>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-bar">
+                <h3 style="margin:0; color:white;">Employer Zone</h3>
+                <div class="user-profile">
+                    <div style="text-align:right;">
+                        <asp:Label ID="lblCompanyName" runat="server" style="display:block; font-weight:bold; font-size:0.9rem; color:white;"></asp:Label>
+                        <span style="font-size:0.8rem; color:#888;">Recruiter</span>
+                    </div>
+                    <div class="user-img"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="fade-in">
+                <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
